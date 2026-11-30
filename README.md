@@ -29,6 +29,14 @@ Também tem modo apresentação, tela cheia e referências em ABNT.
 
 Sem internet ou sem WebGL, o site oferece a versão 2D em `v1-atlas-2d/`, que funciona offline.
 
+## Licença
+
+O código deste projeto (HTML, CSS e JavaScript) é distribuído sob a **GNU Lesser General Public License v3.0** (LGPL-3.0). O texto da LGPL está em [`COPYING.LESSER`](COPYING.LESSER); como a LGPL complementa a GPL, o texto da GPL v3 está em [`COPYING`](COPYING).
+
+Copyright © 2026 Matheus Luiz Carvalho Proença Trombetta e Felipe Esperança Felicetti.
+
+Os modelos anatômicos não fazem parte deste repositório: são carregados das fontes originais quando o site abre e mantêm as próprias licenças, listadas abaixo.
+
 ## Créditos e licenças dos modelos
 
 - **Corpo humano:** [MakeHuman](https://github.com/makehumancommunity/makehuman), malha base hm08 e alvos oficiais — licença CC0. Carregado em tempo de execução.
