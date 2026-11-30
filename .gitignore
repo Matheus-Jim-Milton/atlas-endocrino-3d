@@ -1,0 +1,5 @@
+# Configuração local do Claude Code e skills de terceiros
+.claude/
+.taste-skill/
+shots/
+.DS_Store

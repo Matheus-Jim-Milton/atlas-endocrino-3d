@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas do Sistema Endócrino — Grupo 7 · Cap. 16, Parte B</title>
+<meta name="description" content="Infográfico interativo sobre o sistema endócrino e o controle hormonal: glândulas, receptores, eixo hipotálamo-hipófise, retroalimentação e distúrbios.">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<a class="skip" href="#conceito">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <a class="brand" href="#capa"><span class="brand-mark">16B</span> Atlas Endócrino</a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#conceito">Conceito</a>
+    <a href="#eixo">Eixo H-H</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#disturbios">Distúrbios</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+  <div class="tools">
+    <button class="tool" id="themeBtn" aria-label="Alternar modo escuro" title="Modo claro/escuro">◐</button>
+    <button class="tool" id="presentBtn" aria-pressed="false" title="Modo apresentação (tela cheia)">Apresentar</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
+
+<main>
+<!-- CAPA -->
+<section id="capa" class="slide cover">
+  <div class="wrap cover-grid" data-enter>
+    <div>
+      <p class="eyebrow">Grupo 7 · Capítulo 16 · Parte B</p>
+      <h1>Sistema Endócrino<br><em>e Controle Hormonal</em></h1>
+      <p class="lead">Glândulas lançam hormônios no sangue. Cada hormônio só age em células que têm o receptor certo. Este atlas mostra onde ficam as glândulas, como o sinal chega à célula e como o corpo se regula sozinho.</p>
+      <div class="cover-actions">
+        <a class="btn primary" href="#conceito">Começar a apresentação</a>
+        <a class="btn ghost" href="#mapa">Ir ao mapa das glândulas</a>
+      </div>
+      <p class="authors"><span>Apresentado por</span> Matheus Trombetta <i>&amp;</i> Felipe Felicetti</p>
+      <p class="hint">Dica: no modo <b>Apresentar</b>, use ← → ou espaço para trocar de seção.</p>
+    </div>
+    <svg class="cover-art" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--accent)" stop-opacity=".18"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#cg)"/>
+      <g class="orbit" fill="none" stroke="var(--line)" stroke-width="1">
+        <circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="100" stroke-dasharray="3 6"/>
+      </g>
+      <path id="coverLoop" d="M200 50 A150 150 0 1 1 199.9 50" fill="none"/>
+      <g font-family="var(--sans)" font-size="13" fill="var(--ink)" text-anchor="middle">
+        <g class="cnode"><circle cx="200" cy="50" r="30"/><text x="200" y="55">Hipotálamo</text></g>
+        <g class="cnode"><circle cx="350" cy="200" r="30"/><text x="350" y="205">Hipófise</text></g>
+        <g class="cnode"><circle cx="200" cy="350" r="30"/><text x="200" y="355">Glândula</text></g>
+        <g class="cnode"><circle cx="50" cy="200" r="30"/><text x="50" y="205">Alvo</text></g>
+      </g>
+      <circle r="6" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#coverLoop"/></animateMotion></circle>
+      <circle r="4" fill="var(--accent-2)"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#coverLoop"/></animateMotion></circle>
+      <text x="200" y="196" text-anchor="middle" font-family="var(--serif)" font-size="22" fill="var(--ink)">sinal → resposta</text>
+      <text x="200" y="220" text-anchor="middle" font-family="var(--sans)" font-size="12" fill="var(--muted)">→ retroalimentação</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 1. CONCEITO -->
+<section id="conceito" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">01 · Conceito e mecanismo de ação</p>
+    <h2>Para onde vai a secreção, e como a célula a lê</h2>
+
+    <div class="gland-types">
+      <figure class="type-card">
+        <svg viewBox="0 0 220 150" aria-labelledby="t-endo">
+          <title id="t-endo">Glândula endócrina: secreção direto no capilar sanguíneo</title>
+          <path class="vessel" d="M10 120 C70 105 150 135 210 118" />
+          <g class="cells"><circle cx="70" cy="60" r="16"/><circle cx="104" cy="50" r="16"/><circle cx="138" cy="62" r="16"/><circle cx="90" cy="84" r="16"/><circle cx="124" cy="86" r="16"/></g>
+          <g class="flow-dots"><circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M106 90 L106 116 C140 124 180 122 210 118"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M106 90 L106 116 C140 124 180 122 210 118"/></circle></g>
+          <text x="10" y="144" class="lbl">capilar sanguíneo</text>
+        </svg>
+        <figcaption><h3>Endócrina</h3><p>Sem ducto. O hormônio cai na corrente sanguínea e atinge órgãos distantes.</p><p class="ex">Ex.: tireoide, hipófise, suprarrenais</p></figcaption>
+      </figure>
+      <figure class="type-card">
+        <svg viewBox="0 0 220 150" aria-labelledby="t-exo">
+          <title id="t-exo">Glândula exócrina: secreção por um ducto até uma superfície ou cavidade</title>
+          <path class="surface" d="M0 22 H220"/>
+          <path class="duct" d="M104 24 V76" />
+          <g class="cells"><circle cx="78" cy="96" r="16"/><circle cx="104" cy="112" r="16"/><circle cx="130" cy="96" r="16"/><circle cx="104" cy="82" r="10" class="lumen"/></g>
+          <g class="flow-dots alt"><circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M104 82 V22 H200"/></circle><circle r="3.5"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M104 82 V22 H200"/></circle></g>
+          <text x="210" y="15" class="lbl" text-anchor="end">superfície / cavidade</text>
+          <text x="112" y="56" class="lbl">ducto</text>
+        </svg>
+        <figcaption><h3>Exócrina</h3><p>Com ducto. A secreção sai para a pele ou para dentro de um órgão oco.</p><p class="ex">Ex.: sudoríparas, salivares, lacrimais</p></figcaption>
+      </figure>
+      <figure class="type-card mixed">
+        <svg viewBox="0 0 220 150" aria-labelledby="t-mix">
+          <title id="t-mix">Glândula mista (pâncreas): ácinos com ducto e ilhotas que secretam no sangue</title>
+          <path class="duct" d="M20 30 H200"/>
+          <path class="duct" d="M60 30 V64"/>
+          <g class="cells"><circle cx="46" cy="80" r="13"/><circle cx="74" cy="80" r="13"/><circle cx="60" cy="100" r="13"/></g>
+          <g class="islet"><circle cx="150" cy="84" r="26"/><circle cx="141" cy="78" r="6"/><circle cx="158" cy="76" r="6"/><circle cx="150" cy="92" r="6"/><circle cx="162" cy="92" r="5"/></g>
+          <path class="vessel" d="M100 132 C140 118 180 140 216 126"/>
+          <g class="flow-dots alt"><circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M60 66 V30 H200"/></circle></g>
+          <g class="flow-dots"><circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M150 110 V128 C180 136 200 130 216 126"/></circle></g>
+          <text x="20" y="20" class="lbl">ácinos → ducto → duodeno</text>
+          <text x="214" y="146" class="lbl" text-anchor="end">ilhota → sangue</text>
+        </svg>
+        <figcaption><h3>Mista</h3><p>Faz as duas coisas. No pâncreas, os ácinos mandam enzimas ao intestino por ducto e as ilhotas lançam hormônios no sangue.</p><p class="ex">Ex.: pâncreas, gônadas</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="receptor">
+      <div class="receptor-head">
+        <h3 class="h3-serif">Dois caminhos de leitura do sinal</h3>
+        <div class="seg" role="tablist" aria-label="Tipo de receptor">
+          <button role="tab" aria-selected="true" data-rec="mem">Receptor de membrana</button>
+          <button role="tab" aria-selected="false" data-rec="nuc">Receptor intracelular</button>
+        </div>
+      </div>
+      <div class="receptor-body">
+        <svg id="recSvg" viewBox="0 0 640 360" role="img" aria-label="Esquema de célula mostrando a via do receptor selecionado">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker>
+          </defs>
+          <!-- célula -->
+          <path class="membrane outer" d="M60 90 Q320 40 580 90 Q620 200 580 320 Q320 360 60 320 Q20 200 60 90 Z"/>
+          <path class="membrane inner" d="M70 100 Q320 52 570 100 Q606 200 570 310 Q320 348 70 310 Q34 200 70 100 Z"/>
+          <ellipse class="nucleus" cx="420" cy="215" rx="110" ry="72"/>
+          <path class="dna" d="M350 230 c10 -18 20 18 30 0 s20 18 30 0 s20 18 30 0 s20 18 30 0"/>
+          <path class="dna b" d="M350 230 c10 18 20 -18 30 0 s20 -18 30 0 s20 -18 30 0 s20 -18 30 0"/>
+          <text x="420" y="168" class="lbl c">núcleo</text>
+          <text x="600" y="30" class="lbl" text-anchor="end">meio extracelular (sangue)</text>
+          <text x="96" y="132" class="lbl">citoplasma</text>
+
+          <!-- via membrana -->
+          <g id="recMem" class="path-group">
+            <rect class="receptor-prot" x="176" y="58" width="22" height="58" rx="8"/>
+            <path class="hormone-pep" d="M168 16 l8 -6 l8 6 l8 -6 l8 6 l-4 10 h-24 z"/>
+            <text x="212" y="22" class="lbl strong">hormônio proteico/peptídico</text>
+            <circle class="node" cx="190" cy="170" r="20"/><text x="190" y="174" class="lbl c">G</text>
+            <rect class="node" x="232" y="150" width="112" height="38" rx="8"/><text x="288" y="174" class="lbl c">adenilato ciclase</text>
+            <circle class="node" cx="290" cy="245" r="22"/><text x="290" y="249" class="lbl c">AMPc</text>
+            <rect class="node" x="132" y="262" width="108" height="34" rx="8"/><text x="186" y="284" class="lbl c">proteína-quinase</text>
+            <path class="arrow" d="M190 118 V148" marker-end="url(#ar)"/>
+            <path class="arrow" d="M210 170 H230" marker-end="url(#ar)"/>
+            <path class="arrow" d="M288 190 L290 220" marker-end="url(#ar)"/>
+            <path class="arrow" d="M270 254 L240 270" marker-end="url(#ar)"/>
+            <text x="74" y="200" class="lbl">1. liga fora</text>
+            <text x="74" y="216" class="lbl">2. 2º mensageiro</text>
+            <text x="74" y="232" class="lbl">3. cascata amplifica</text>
+            <text x="74" y="248" class="lbl">4. resposta rápida</text>
+            <path id="pMem" d="M184 26 V60 V118 L190 150 L232 170 L286 230 L240 272" fill="none"/>
+            <circle r="7" class="pulse"><animateMotion id="amMem" dur="3.2s" repeatCount="indefinite"><mpath href="#pMem"/></animateMotion></circle>
+          </g>
+
+          <!-- via intracelular -->
+          <g id="recNuc" class="path-group" hidden>
+            <path class="hormone-ster" d="M150 14 l12 0 l6 10 l-6 10 l-12 0 l-6 -10 z M168 24 l12 0 l6 10 l-6 10 l-12 0"/>
+            <text x="196" y="26" class="lbl strong">esteroide ou tireoidiano</text>
+            <rect class="receptor-prot" x="210" y="180" width="44" height="26" rx="10"/><text x="232" y="224" class="lbl c">receptor</text>
+            <rect class="node" x="360" y="190" width="50" height="22" rx="6"/><text x="385" y="205" class="lbl c">HRE</text>
+            <path class="mrna" d="M470 240 c8 -8 16 8 24 0 s16 8 24 0"/><text x="500" y="268" class="lbl c">RNAm</text>
+            <rect class="node" x="560" y="40" width="64" height="30" rx="8" transform="translate(-60 120)"/><text x="532" y="179" class="lbl c">proteína</text>
+            <path class="arrow" d="M160 40 L210 186" marker-end="url(#ar)"/>
+            <path class="arrow" d="M256 194 L356 200" marker-end="url(#ar)"/>
+            <path class="arrow" d="M412 208 L470 236" marker-end="url(#ar)"/>
+            <path class="arrow" d="M516 236 L530 196" marker-end="url(#ar)"/>
+            <text x="74" y="262" class="lbl">1. atravessa a membrana</text>
+            <text x="74" y="278" class="lbl">2. liga o receptor interno</text>
+            <text x="74" y="294" class="lbl">3. complexo ativa genes</text>
+            <text x="74" y="310" class="lbl">4. resposta lenta e duradoura</text>
+            <path id="pNuc" d="M156 24 L184 100 L220 192 L384 200 L470 238 L530 186" fill="none"/>
+            <circle r="7" class="pulse ster"><animateMotion id="amNuc" dur="3.6s" repeatCount="indefinite"><mpath href="#pNuc"/></animateMotion></circle>
+          </g>
+        </svg>
+        <div class="rec-text" aria-live="polite">
+          <div data-rec-panel="mem">
+            <h4>Receptor de membrana</h4>
+            <p>Hormônios proteicos e peptídicos (insulina, glucagon, GH, ADH) e as catecolaminas (adrenalina) são hidrossolúveis. Não atravessam a bicamada lipídica, então se ligam a um receptor na superfície.</p>
+            <p>O receptor ativa uma proteína G, que liga a adenilato ciclase. Ela produz <b>AMPc</b>, o segundo mensageiro, que dispara uma cascata de quinases. Cada etapa amplifica o sinal. Efeito em segundos ou minutos.</p>
+          </div>
+          <div data-rec-panel="nuc" hidden>
+            <h4>Receptor intracelular / nuclear</h4>
+            <p>Esteroides (cortisol, aldosterona, testosterona, estrógeno, progesterona) e os hormônios tireoidianos (T3, T4) atravessam a membrana.</p>
+            <p>Eles se ligam a um receptor no citoplasma ou no núcleo. O complexo se fixa a um trecho do DNA (HRE) e liga ou desliga genes. A célula passa a fabricar novas proteínas. Efeito em horas ou dias, e dura mais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. EIXO -->
+<section id="eixo" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">02 · Eixo hipotálamo-hipófise</p>
+    <h2>O centro de comando fica na base do cérebro</h2>
+    <p class="lead small">O hipotálamo une o sistema nervoso ao endócrino. Ele fala com a hipófise por dois caminhos: por nervos, com a neuro-hipófise, e por vasos sanguíneos, com a adeno-hipófise. Toque em um hormônio para ver o alvo.</p>
+    <div class="axis">
+      <svg id="axisSvg" viewBox="0 0 520 470" role="img" aria-label="Diagrama do hipotálamo ligado à hipófise anterior e posterior">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker>
+        </defs>
+        <!-- encéfalo base -->
+        <path class="brain" d="M40 150 C40 50 160 10 260 14 C380 18 490 60 486 150 C484 196 450 214 410 214 L330 214 C300 214 290 200 260 200 C230 200 220 214 190 214 L110 214 C70 214 40 196 40 150 Z"/>
+        <path class="gyri" d="M90 120 c30 -30 60 10 90 -20 M200 70 c30 -20 60 20 100 -10 M330 100 c30 -30 60 10 100 -10 M120 170 c40 -10 60 10 100 0 M300 170 c40 -10 70 10 110 0"/>
+        <text x="60" y="44" class="lbl">encéfalo (corte)</text>
+        <!-- hipotálamo -->
+        <path class="hypo" d="M200 176 C200 150 320 150 320 176 C320 206 290 226 260 226 C230 226 200 206 200 176 Z"/>
+        <text x="260" y="186" class="lbl c strong">Hipotálamo</text>
+        <circle class="nucleus-dot" cx="232" cy="200" r="6"/><circle class="nucleus-dot" cx="286" cy="200" r="6"/>
+        <!-- haste -->
+        <path class="stalk" d="M248 224 L240 300 M272 224 L280 300"/>
+        <text x="300" y="262" class="lbl">infundíbulo (haste)</text>
+        <!-- neurônios até a posterior -->
+        <path class="axon" d="M286 204 C286 250 300 290 316 330"/>
+        <path class="axon" d="M232 204 C252 250 290 300 318 340"/>
+        <!-- portal -->
+        <path class="portal" d="M246 236 C230 260 230 290 214 318" />
+        <text x="100" y="270" class="lbl">sistema porta</text>
+        <text x="100" y="286" class="lbl">(hormônios liberadores)</text>
+        <path class="thin" d="M178 274 L232 270"/>
+        <!-- lobos -->
+        <path id="adeno" class="lobe adeno" d="M160 330 C160 300 196 296 238 304 C262 310 270 330 266 360 C262 398 232 414 200 412 C170 410 160 380 160 330 Z"/>
+        <path id="neuro" class="lobe neuro" d="M270 318 C288 300 330 304 346 326 C362 350 352 394 320 404 C294 412 272 396 268 366 Z"/>
+        <text x="212" y="440" class="lbl c strong">Adeno-hipófise</text>
+        <text x="212" y="456" class="lbl c">(anterior · produz)</text>
+        <text x="320" y="430" class="lbl c strong">Neuro-hipófise</text>
+        <text x="320" y="446" class="lbl c">(posterior · armazena)</text>
+        <circle r="5" class="pulse"><animateMotion dur="2.8s" repeatCount="indefinite" path="M232 204 C252 250 290 300 318 340"/></circle>
+        <circle r="5" class="pulse alt"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M246 236 C230 260 230 290 214 318"/></circle>
+        <!-- saída para alvo -->
+        <path id="axisOut" class="out" d="M212 412 C212 440 120 430 80 400" marker-end="url(#ar2)" opacity="0"/>
+        <path id="axisOut2" class="out" d="M330 404 C360 430 440 430 470 400" marker-end="url(#ar2)" opacity="0"/>
+      </svg>
+      <div class="axis-panel">
+        <div class="lobe-col">
+          <h3 class="col-h"><span class="sw neuro"></span>Neuro-hipófise <small>armazena e libera</small></h3>
+          <p class="col-note">Os hormônios são feitos nos neurônios do hipotálamo e descem pelo axônio.</p>
+          <div class="chips" data-lobe="neuro">
+            <button class="chip" data-h="ocitocina">Oxitocina</button>
+            <button class="chip" data-h="adh">ADH</button>
+          </div>
+        </div>
+        <div class="lobe-col">
+          <h3 class="col-h"><span class="sw adeno"></span>Adeno-hipófise <small>produz</small></h3>
+          <p class="col-note">Recebe hormônios liberadores do hipotálamo pelo sangue (TRH, CRH, GnRH, GHRH).</p>
+          <div class="chips" data-lobe="adeno">
+            <button class="chip" data-h="gh">GH</button>
+            <button class="chip" data-h="tsh">TSH</button>
+            <button class="chip" data-h="acth">ACTH</button>
+            <button class="chip" data-h="fsh">FSH</button>
+            <button class="chip" data-h="lh">LH</button>
+            <button class="chip" data-h="prl">Prolactina</button>
+          </div>
+        </div>
+        <article class="hcard" id="hCard" aria-live="polite">
+          <p class="muted">Escolha um hormônio acima.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MAPA -->
+<section id="mapa" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">03 · Mapa anatômico</p>
+    <h2>Onde ficam as principais glândulas</h2>
+    <div class="map">
+      <div class="body-wrap">
+        <div class="seg small" role="group" aria-label="Gônadas exibidas">
+          <button data-sex="f" aria-pressed="true">Feminino</button>
+          <button data-sex="m" aria-pressed="false">Masculino</button>
+        </div>
+        <svg id="bodySvg" viewBox="0 0 300 640" role="group" aria-label="Silhueta humana com glândulas clicáveis">
+          <defs>
+            <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--body-a)"/><stop offset="1" stop-color="var(--body-b)"/></linearGradient>
+          </defs>
+          <path class="silhouette" d="M150,18 C176,18 192,40 192,70 C192,96 180,114 168,122 L168,138 C190,148 222,154 238,168 C250,180 252,200 254,224 L262,330 C264,360 270,392 272,420 C273,434 266,440 260,432 L246,410 C242,380 236,350 232,322 L226,250 L222,252 C220,290 222,320 226,346 C232,380 230,400 226,420 L230,470 C232,520 226,570 222,612 C221,624 210,628 200,624 C196,580 192,530 186,486 L162,392 C158,384 142,384 138,392 L114,486 C108,530 104,580 100,624 C90,628 79,624 78,612 C74,570 68,520 70,470 L74,420 C70,400 68,380 74,346 C78,320 80,290 78,252 L74,250 L68,322 C64,350 58,380 54,410 L40,432 C34,440 27,434 28,420 C30,392 36,360 38,330 L46,224 C48,200 50,180 62,168 C78,154 110,148 132,138 L132,122 C120,114 108,96 108,70 C108,40 124,18 150,18 Z"/>
+          <!-- referências anatômicas discretas -->
+          <path class="ref" d="M118 58 C118 38 182 38 182 58 C182 76 166 84 150 84 C134 84 118 76 118 58 Z"/>
+          <path class="ref" d="M112 180 C130 200 170 200 188 180 M110 210 C130 228 170 228 190 210 M112 238 C130 254 170 254 188 238"/>
+          <path class="ref kidney" d="M118 276 C106 276 104 300 108 314 C112 326 126 324 128 312 C130 300 128 276 118 276 Z"/>
+          <path class="ref kidney" d="M182 276 C194 276 196 300 192 314 C188 326 174 324 172 312 C170 300 172 276 182 276 Z"/>
+          <path class="ref" d="M150 120 V140 M140 140 C140 220 160 220 160 140"/>
+          <g class="uterus f-only"><path class="ref" d="M140 368 C140 388 160 388 160 368 L156 356 L144 356 Z"/><path class="ref" d="M144 360 C134 352 128 362 124 366 M156 360 C166 352 172 362 176 366"/></g>
+
+          <!-- glândulas -->
+          <g class="gland" data-g="hipotalamo" tabindex="0" role="button" aria-label="Hipotálamo">
+            <path d="M138 64 C138 56 162 56 162 64 C162 72 156 74 150 74 C144 74 138 72 138 64 Z"/>
+            <text x="200" y="56" class="tag">Hipotálamo</text><path class="leader" d="M162 62 H196"/>
+          </g>
+          <g class="gland" data-g="hipofise" tabindex="0" role="button" aria-label="Hipófise">
+            <path d="M146 78 C146 74 154 74 154 78 L156 86 C156 92 144 92 144 86 Z"/>
+            <text x="200" y="90" class="tag">Hipófise</text><path class="leader" d="M156 84 H196"/>
+          </g>
+          <g class="gland" data-g="tireoide" tabindex="0" role="button" aria-label="Tireoide">
+            <path d="M150 132 C146 124 134 122 132 130 C130 140 136 148 144 146 C147 145 148 142 150 140 C152 142 153 145 156 146 C164 148 170 140 168 130 C166 122 154 124 150 132 Z"/>
+            <text x="200" y="126" class="tag">Tireoide</text><path class="leader" d="M168 130 H196"/>
+          </g>
+          <g class="gland para" data-g="paratireoides" tabindex="0" role="button" aria-label="Paratireoides">
+            <ellipse cx="137" cy="129" rx="2.6" ry="2"/><ellipse cx="163" cy="129" rx="2.6" ry="2"/><ellipse cx="138" cy="142" rx="2.6" ry="2"/><ellipse cx="162" cy="142" rx="2.6" ry="2"/>
+            <rect x="128" y="122" width="44" height="28" fill="transparent" stroke="none"/>
+            <text x="20" y="150" class="tag">Paratireoides</text><path class="leader" d="M96 146 H134"/>
+          </g>
+          <g class="gland" data-g="suprarrenais" tabindex="0" role="button" aria-label="Suprarrenais">
+            <path d="M110 278 C110 266 120 260 126 264 C130 268 128 276 124 280 Z"/>
+            <path d="M190 278 C190 266 180 260 174 264 C170 268 172 276 176 280 Z"/>
+            <text x="200" y="262" class="tag">Suprarrenais</text><path class="leader" d="M180 266 H196"/>
+          </g>
+          <g class="gland" data-g="pancreas" tabindex="0" role="button" aria-label="Pâncreas">
+            <path d="M126 296 C132 286 150 290 166 286 C178 283 188 284 190 290 C192 296 180 298 168 298 C152 300 140 306 130 306 C122 306 122 300 126 296 Z"/>
+            <text x="20" y="300" class="tag">Pâncreas</text><path class="leader" d="M70 296 H122"/>
+          </g>
+          <g class="gland f-only" data-g="ovarios" tabindex="0" role="button" aria-label="Ovários">
+            <ellipse cx="122" cy="368" rx="7" ry="5"/><ellipse cx="178" cy="368" rx="7" ry="5"/>
+            <text x="200" y="352" class="tag">Ovários</text><path class="leader" d="M186 364 H196"/>
+          </g>
+          <g class="gland m-only" data-g="testiculos" tabindex="0" role="button" aria-label="Testículos" hidden>
+            <ellipse cx="142" cy="410" rx="7" ry="9"/><ellipse cx="158" cy="410" rx="7" ry="9"/>
+            <text x="200" y="414" class="tag">Testículos</text><path class="leader" d="M166 410 H196"/>
+          </g>
+        </svg>
+      </div>
+      <article class="gpanel" id="gPanel" aria-live="polite">
+        <p class="eyebrow">Toque em uma glândula</p>
+        <h3 class="h3-serif">Oito glândulas, um sistema</h3>
+        <p>Cada ponto colorido no corpo é uma glândula. Toque, ou use Tab e Enter, para ver os hormônios que ela libera e o que eles fazem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEEDBACK -->
+<section id="feedback" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">04 · Simulador de retroalimentação</p>
+    <h2>O próprio resultado regula a produção</h2>
+    <div class="seg" role="tablist" aria-label="Cenário de retroalimentação" id="fbTabs">
+      <button role="tab" aria-selected="true" data-fb="tireoide">Negativo · Tireoide</button>
+      <button role="tab" aria-selected="false" data-fb="glicemia">Negativo · Glicemia</button>
+      <button role="tab" aria-selected="false" data-fb="parto">Positivo · Parto</button>
+    </div>
+    <div class="fb">
+      <svg id="fbSvg" viewBox="0 0 560 400" role="img" aria-label="Alça de retroalimentação">
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-2)"/></marker>
+          <marker id="arNeg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M5 0 V10" stroke="var(--neg)" stroke-width="3"/></marker>
+          <marker id="arPos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--pos)"/></marker>
+        </defs>
+        <path class="link" d="M150 70 H330" marker-end="url(#ar3)"/>
+        <path class="link" d="M420 110 V250" marker-end="url(#ar3)"/>
+        <path class="link" d="M330 300 H170" marker-end="url(#ar3)"/>
+        <path id="fbBack" class="back neg" d="M90 260 C40 200 40 150 80 112" marker-end="url(#arNeg)"/>
+        <path id="fbBack2" class="back neg" d="M150 270 C230 220 300 160 352 110" marker-end="url(#arNeg)"/>
+        <text id="fbBackLbl" x="20" y="200" class="lbl strong negc">inibe (−)</text>
+        <g class="fnode" id="n0"><rect x="30" y="40" width="120" height="64" rx="12"/><text x="90" y="68" class="lbl c strong" id="n0t">Hipotálamo</text><text x="90" y="88" class="lbl c" id="n0s">libera TRH</text></g>
+        <g class="fnode" id="n1"><rect x="340" y="40" width="160" height="64" rx="12"/><text x="420" y="68" class="lbl c strong" id="n1t">Hipófise</text><text x="420" y="88" class="lbl c" id="n1s">libera TSH</text></g>
+        <g class="fnode" id="n2"><rect x="340" y="260" width="160" height="64" rx="12"/><text x="420" y="288" class="lbl c strong" id="n2t">Tireoide</text><text x="420" y="308" class="lbl c" id="n2s">libera T3 e T4</text></g>
+        <g class="fnode" id="n3"><rect x="30" y="260" width="140" height="64" rx="12"/><text x="100" y="288" class="lbl c strong" id="n3t">Tecidos</text><text x="100" y="308" class="lbl c" id="n3s">metabolismo ↑</text></g>
+        <path id="fbLoop" d="M150 72 H340 M420 104 V260 M340 292 H170" fill="none"/>
+        <circle r="6" class="pulse" id="fbPulse"><animateMotion dur="3s" repeatCount="indefinite" path="M150 72 H330 L420 110 V250 L330 296 H170"/></circle>
+        <!-- medidor -->
+        <g transform="translate(200 350)">
+          <text x="0" y="0" class="lbl" id="meterLbl">Nível de T3/T4 no sangue</text>
+          <rect x="0" y="10" width="300" height="14" rx="7" class="meter-bg"/>
+          <rect x="100" y="10" width="100" height="14" class="meter-ok"/>
+          <rect x="0" y="10" width="150" height="14" rx="7" class="meter" id="meterBar"/>
+          <text x="150" y="42" class="lbl c" id="meterTxt">normal</text>
+        </g>
+      </svg>
+      <div class="fb-side">
+        <ol class="steps" id="fbSteps"></ol>
+        <div class="fb-ctrl">
+          <button class="btn ghost" id="fbPrev">← Passo anterior</button>
+          <button class="btn primary" id="fbNext">Próximo passo →</button>
+        </div>
+        <p class="fb-sum" id="fbSum"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DISTÚRBIOS -->
+<section id="disturbios" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">05 · Casos clínicos rápidos</p>
+    <h2>Quando o hormônio sobra ou falta</h2>
+    <p class="lead small">Toque em um caso para abrir a causa, os sintomas e a fisiopatologia.</p>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<!-- 6. QUIZ -->
+<section id="quiz" class="slide">
+  <div class="wrap">
+    <p class="eyebrow">06 · Revisão</p>
+    <h2>Cinco perguntas para a turma</h2>
+    <div class="quiz">
+      <div class="quiz-top"><span id="qNum">Pergunta 1 de 5</span><span id="qScore">Acertos: 0</span></div>
+      <h3 class="h3-serif" id="qText"></h3>
+      <div class="answers" id="qAns"></div>
+      <p class="qfeed" id="qFeed" aria-live="polite"></p>
+      <div class="quiz-ctrl"><button class="btn primary" id="qNext" disabled>Próxima pergunta →</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="refs" id="referencias">
+  <div class="wrap">
+    <h2 class="refs-h">Referências</h2>
+    <ul class="abnt">
+      <li>FAVARETTO, José Arnaldo. <b>Biologia</b>: unidade e diversidade, 2º ano. 1. ed. São Paulo: FTD, 2016.</li>
+      <li>MAGALHÃES, Lana. Sistema endócrino. <b>Toda Matéria</b>, [s. d.]. Disponível em: https://www.todamateria.com.br/sistema-endocrino/. Acesso em: 29 nov. 2026.</li>
+      <li>MOURA, Egberto G. de; MOURA, Carmen C. Pazos de. Regulação da síntese e secreção de tireotrofina. <b>Arquivos Brasileiros de Endocrinologia &amp; Metabologia</b>, v. 48, n. 1, fev. 2004. DOI: 10.1590/S0004-27302004000100006.</li>
+      <li>PACIENTES com diabetes contam com investimentos e cuidados no SUS. <b>Canal Saúde</b>, Rio de Janeiro: Fiocruz, 16 nov. 2020. Disponível em: https://acervo.canalsaude.fiocruz.br/noticias/noticiaAberta/pacientes-com-diabetes-contam-com-investimentos-e-cuidados-no-sus16112020. Acesso em: 29 nov. 2026.</li>
+    </ul>
+    <p class="foot">Matheus Luiz Carvalho Proença Trombetta e Felipe Esperança Felicetti · Grupo 7 · Capítulo 16, Parte B · Sistema Endócrino e Controle Hormonal</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Navegação rápida">
+  <button id="prevSec" aria-label="Seção anterior">↑</button>
+  <span id="secLbl">Capa</span>
+  <button id="nextSec" aria-label="Próxima seção">↓</button>
+</nav>
+
+<script src="script.js?v=6"></script>
+</body>
+</html>

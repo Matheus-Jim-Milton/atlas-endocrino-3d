@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Endócrino 3D — Grupo 7 · Capítulo 16, Parte B</title>
+<meta name="description" content="Simulação 3D interativa do sistema endócrino: glândulas, moléculas reais dos hormônios, receptores celulares e retroalimentação.">
+<meta name="theme-color" content="#050b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body>
+<canvas id="scene" aria-label="Corpo humano 3D interativo com as glândulas endócrinas"></canvas>
+
+<div id="loader" role="status">
+  <div class="loader-ring"></div>
+  <p class="loader-t">Atlas Endócrino 3D</p>
+  <p class="loader-s" id="loaderMsg">Carregando o motor 3D…</p>
+</div>
+
+<!-- Barra superior: sem caixa, só o essencial -->
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="16" cy="16" r="4.5" fill="currentColor"/><circle cx="16" cy="3" r="2.4" fill="#F5B83D"/><circle cx="27" cy="22" r="2.4" fill="#3DD6A4"/><circle cx="5" cy="22" r="2.4" fill="#4CC9F0"/></svg>
+    <div><b>Atlas Endócrino 3D</b><span>Grupo 7 · Cap. 16, Parte B · Matheus Trombetta e Felipe Felicetti</span></div>
+  </div>
+  <div class="top-actions">
+    <div class="seg" role="group" aria-label="Escala da cena">
+      <button data-scene="body" aria-pressed="true">Corpo</button>
+      <button data-scene="cell" aria-pressed="false">Célula</button>
+    </div>
+    <div class="seg" role="group" aria-label="Anatomia">
+      <button data-sex="f" aria-pressed="true">Feminino</button>
+      <button data-sex="m" aria-pressed="false">Masculino</button>
+    </div>
+    <div class="icons">
+      <button class="ibtn" id="resetCam" data-tip="Recentralizar" aria-label="Recentralizar câmera"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+      <button class="ibtn" id="refsBtn" data-tip="Referências" aria-label="Referências bibliográficas"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"/></svg></button>
+      <button class="ibtn" id="fsBtn" data-tip="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <button class="present" id="presentBtn" aria-pressed="false"><span class="dot"></span>Apresentar</button>
+  </div>
+</header>
+
+<!-- Trilho de navegação: número sempre visível, nome no item ativo (ou ao passar o mouse) -->
+<nav class="rail" role="tablist" aria-label="Conteúdo do trabalho">
+  <button role="tab" data-tab="conceito" aria-selected="true"><b>1</b><span>Conceito</span></button>
+  <button role="tab" data-tab="eixo"><b>2</b><span>Eixo H-H</span></button>
+  <button role="tab" data-tab="glandulas"><b>3</b><span>Glândulas</span></button>
+  <button role="tab" data-tab="hormonios"><b>4</b><span>Hormônios</span></button>
+  <button role="tab" data-tab="celula"><b>5</b><span>Célula</span></button>
+  <button role="tab" data-tab="feedback"><b>6</b><span>Feedback</span></button>
+  <button role="tab" data-tab="disturbios"><b>7</b><span>Distúrbios</span></button>
+  <button role="tab" data-tab="quiz"><b>8</b><span>Quiz</span></button>
+  <button class="collapse" id="collapseBtn" aria-label="Recolher o painel" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+</nav>
+
+<aside class="panel" id="panel">
+  <div class="tabbody">
+    <!-- 1 · CONCEITO -->
+    <section class="tab on" id="t-conceito" role="tabpanel">
+      <h2>Hormônios: mensagens que regulam o corpo inteiro</h2>
+      <p class="lead">Graças aos hormônios, o corpo mantém glicose, temperatura, crescimento e reprodução estáveis sem que você pense nisso. Eles são mensageiros químicos lançados no sangue e só agem nas células que têm o <b>receptor</b> certo: as células-alvo.</p>
+      <h3>Três tipos de glândula</h3>
+      <ul class="types">
+        <li>
+          <svg viewBox="0 0 120 70" aria-hidden="true"><path class="v" d="M4 60 C40 50 80 66 116 56"/><g class="c"><circle cx="44" cy="26" r="9"/><circle cx="62" cy="20" r="9"/><circle cx="78" cy="28" r="9"/><circle cx="58" cy="38" r="9"/></g><circle class="d" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M58 44 V58 C80 62 100 58 116 56"/></circle></svg>
+          <div><h4>Endócrina</h4><p>Lança o hormônio direto no sangue, sem ducto: o sinal alcança órgãos distantes.</p><small>Tireoide, hipófise, suprarrenais</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 70" aria-hidden="true"><path class="s" d="M0 8 H120"/><path class="du" d="M60 10 V40"/><g class="c"><circle cx="46" cy="52" r="9"/><circle cx="60" cy="60" r="9"/><circle cx="74" cy="52" r="9"/></g><circle class="d alt" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M60 46 V8 H112"/></circle></svg>
+          <div><h4>Exócrina</h4><p>Usa um ducto para levar a secreção a uma superfície ou cavidade.</p><small>Salivares, sudoríparas, lacrimais</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 70" aria-hidden="true"><path class="du" d="M8 10 H112"/><path class="du" d="M30 10 V34"/><g class="c"><circle cx="22" cy="44" r="8"/><circle cx="38" cy="44" r="8"/><circle cx="30" cy="56" r="8"/></g><g class="i"><circle cx="82" cy="40" r="14"/><circle cx="78" cy="36" r="3.5"/><circle cx="87" cy="37" r="3.5"/><circle cx="82" cy="45" r="3.5"/></g><path class="v" d="M56 64 C80 58 100 68 118 60"/><circle class="d" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M82 54 V62 C100 66 108 62 118 60"/></circle><circle class="d alt" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M30 36 V10 H112"/></circle></svg>
+          <div><h4>Mista</h4><p>Faz as duas coisas. No pâncreas, os ácinos levam suco digestivo ao duodeno e as ilhotas lançam insulina e glucagon no sangue.</p><small>Pâncreas, gônadas</small></div>
+        </li>
+      </ul>
+      <h3>Três famílias químicas, três jeitos de agir</h3>
+      <div class="classes" id="classList"></div>
+      <p class="tip long">Toque numa glândula do corpo 3D. Arraste para girar, use a roda do mouse para o zoom e o botão direito para mover.</p>
+    </section>
+
+    <!-- 2 · EIXO -->
+    <section class="tab" id="t-eixo" role="tabpanel">
+      <h2>Eixo hipotálamo-hipófise: o centro de comando</h2>
+      <p class="lead">Quando o hipotálamo percebe uma mudança, como estresse, frio ou falta de água, ele ajusta a hipófise. A hipófise, por sua vez, regula tireoide, suprarrenais, gônadas e crescimento.</p>
+      <div class="axis-map">
+        <div class="ax-node">Hipotálamo</div>
+        <div class="ax-links"><span>axônios<small>via nervosa</small></span><span>sistema porta<small>via sanguínea</small></span></div>
+        <div class="ax-row">
+          <div class="ax-lobe neuro"><b>Neuro-hipófise</b><small>armazena e libera</small><div class="chips" data-list="ocitocina,adh"></div></div>
+          <div class="ax-lobe adeno"><b>Adeno-hipófise</b><small>produz</small><div class="chips" data-list="gh,tsh,acth,fsh,lh,prolactina"></div></div>
+        </div>
+      </div>
+      <div class="hcard" id="axisCard"><p class="muted">Toque num hormônio para ver o alvo e o efeito.</p></div>
+    </section>
+
+    <!-- 3 · GLÂNDULAS -->
+    <section class="tab" id="t-glandulas" role="tabpanel">
+      <h2>Glândulas endócrinas</h2>
+      <p class="lead">Escolha uma glândula: a câmera vai até ela e mostra o que ela controla no corpo.</p>
+      <div class="glist" id="glandList"></div>
+      <div class="gdetail" id="glandDetail"></div>
+    </section>
+
+    <!-- 4 · HORMÔNIOS -->
+    <section class="tab" id="t-hormonios" role="tabpanel">
+      <h2>Biblioteca molecular</h2>
+      <p class="lead">Veja a molécula real de cada hormônio, de onde ele sai, até onde viaja e o que muda no corpo. A química explica o mecanismo: esteroides atravessam a membrana; peptídeos precisam de receptor na superfície.</p>
+      <div id="hormoneGroups"></div>
+    </section>
+
+    <!-- 5 · CÉLULA -->
+    <section class="tab" id="t-celula" role="tabpanel">
+      <h2>Como a célula recebe o recado</h2>
+      <p class="lead">O tipo de receptor define a velocidade da resposta. Peptídeos agem em segundos pela membrana; esteroides levam horas, mas mudam genes e o efeito dura mais.</p>
+      <div class="bigbtns">
+        <button class="big" data-cell="membrana"><i class="play"></i><span><b>Receptor de membrana</b><small>Insulina · resposta rápida</small></span></button>
+        <button class="big" data-cell="nuclear"><i class="play"></i><span><b>Receptor intracelular</b><small>Cortisol · resposta duradoura</small></span></button>
+      </div>
+      <ol class="cellsteps" id="cellSteps"></ol>
+    </section>
+
+    <!-- 6 · FEEDBACK -->
+    <section class="tab" id="t-feedback" role="tabpanel">
+      <h2>Retroalimentação: o corpo se autorregula</h2>
+      <p class="lead">O feedback negativo mantém valores estáveis, como glicemia, T3/T4 e cálcio. O positivo amplifica até um evento final, como o parto. Provoque um desequilíbrio e veja a resposta.</p>
+      <div class="seg wide" role="group" id="fbSeg" aria-label="Cenário">
+        <button data-fb="glicemia" aria-pressed="true">Glicemia</button>
+        <button data-fb="tireoide" aria-pressed="false">Tireoide</button>
+        <button data-fb="calcio" aria-pressed="false">Cálcio</button>
+        <button data-fb="parto" aria-pressed="false">Parto</button>
+      </div>
+      <div class="meter">
+        <div class="meter-top"><span id="fbLabel">Glicemia</span><b id="fbValue">90</b></div>
+        <div class="meter-bar"><span class="band" id="fbBand"></span><span class="needle" id="fbNeedle"></span></div>
+        <canvas id="fbSpark" width="640" height="120" aria-hidden="true"></canvas>
+        <p class="fbtype" id="fbType"></p>
+      </div>
+      <div class="fbactions" id="fbActions"></div>
+      <ul class="fblog" id="fbLog" aria-live="polite"></ul>
+    </section>
+
+    <!-- 7 · DISTÚRBIOS -->
+    <section class="tab" id="t-disturbios" role="tabpanel">
+      <h2>Quando o equilíbrio falha</h2>
+      <p class="lead">Cada caso começa pelo que a pessoa sente, depois mostra a causa hormonal e o que acontece por dentro. A glândula afetada acende em vermelho.</p>
+      <div class="cases" id="cases"></div>
+    </section>
+
+    <!-- 8 · QUIZ -->
+    <section class="tab" id="t-quiz" role="tabpanel">
+      <h2>Quiz da turma</h2>
+      <div class="quiz">
+        <div class="qtop"><span id="qNum"></span><span id="qScore"></span></div>
+        <div class="qbar"><span id="qBar"></span></div>
+        <h3 id="qText"></h3>
+        <div class="answers" id="qAns"></div>
+        <p class="qfeed" id="qFeed" aria-live="polite"></p>
+        <button class="cta" id="qNext" disabled>Próxima →</button>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<!-- Inspetor molecular: efeito primeiro, depois a química -->
+<aside class="inspector" id="inspector" aria-live="polite" hidden>
+  <button class="close" id="inspClose" aria-label="Fechar inspetor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="iName">—</h2>
+  <p class="imeta"><span id="iClass"></span><span class="sep">·</span><span id="iMass"></span></p>
+  <p class="ifn" id="iFn"></p>
+  <canvas id="molCanvas" aria-label="Molécula 3D do hormônio; arraste para girar"></canvas>
+  <div class="formula" id="iFormula"></div>
+  <dl class="facts">
+    <dt>Sai de</dt><dd id="iFrom"></dd>
+    <dt>Vai para</dt><dd id="iTo"></dd>
+    <dt class="long">Como age</dt><dd class="long" id="iMech"></dd>
+  </dl>
+  <p class="inote" id="iNote"></p>
+  <div class="cpk" aria-label="Cores dos átomos"><span><i style="--c:#3a3f47"></i>C</span><span><i style="--c:#e5372c"></i>O</span><span><i style="--c:#3b6cf6"></i>N</span><span><i style="--c:#f1f5f9"></i>H</span><span><i style="--c:#f5d020"></i>S</span><span><i style="--c:#9b4dca"></i>I</span></div>
+</aside>
+
+<div class="hint" id="hint">Arraste para girar · roda do mouse para zoom · botão direito para mover · toque numa glândula</div>
+<div class="tag" id="tag" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="refs">
+  <h2>Referências</h2>
+  <ul id="refList"></ul>
+  <p class="credit">Malha anatômica do corpo: MakeHuman, base hm08 e alvos oficiais (licença CC0), makehumancommunity.org.</p>
+  <p class="credit">Órgãos e vasos: BodyParts3D, Copyright © 2008 Life Science Integrated Database Center, licenciado sob CC BY-SA 2.1 Japão (lifesciencedb.jp/bp3d).</p>
+  <p class="credit">Matheus Luiz Carvalho Proença Trombetta (@matheus-jim-milton) e Felipe Esperança Felicetti (@baryonyx3310) · Grupo 7 · Capítulo 16, Parte B · Sistema Endócrino e Controle Hormonal</p>
+  <form method="dialog"><button class="cta">Fechar</button></form>
+</dialog>
+
+<div id="fail" hidden>
+  <h2>O 3D não pôde ser carregado</h2>
+  <p>Este computador bloqueou o WebGL ou está sem internet para baixar o Three.js.</p>
+  <a class="cta" href="v1-atlas-2d/index.html">Abrir a versão 2D (funciona offline)</a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/molecules.js"></script>
+<script src="js/models.js"></script>
+<script src="js/human.js"></script>
+<script src="js/organs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
