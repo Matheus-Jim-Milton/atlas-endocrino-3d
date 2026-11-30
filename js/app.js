@@ -652,7 +652,11 @@
     const n = A.quiz.length;
     if (q >= n) {
       $('#qNum').textContent = 'Resultado'; $('#qScore').textContent = ''; $('#qBar').style.width = '100%'; $('#qText').textContent = '';
-      $('#qAns').innerHTML = `<div class="final"><span class="big">${score}/${n}</span><p>${score === n ? 'Turma craque em endocrinologia!' : score >= 3 ? 'Bom resultado. Revise o que errou.' : 'Vale rever as abas anteriores.'}</p></div>`;
+      // acertou tudo: agradecimento e créditos dos autores (só aparece nesse caso)
+      $('#qAns').innerHTML = score === n
+        ? `<div class="final perfect"><span class="big">${score}/${n}</span><p class="cheer">Turma craque em endocrinologia!</p>
+            <div class="thanks"><b>Obrigado por assistir!</b><span>Matheus Luiz Carvalho Proença Trombetta</span><span>Felipe Esperança Felicetti</span><span>Claude (Anthropic)</span></div></div>`
+        : `<div class="final"><span class="big">${score}/${n}</span><p>${score >= 3 ? 'Bom resultado. Revise o que errou.' : 'Vale rever as abas anteriores.'}</p></div>`;
       $('#qFeed').textContent = ''; const b = $('#qNext'); b.disabled = false; b.textContent = 'Jogar de novo ↺'; return;
     }
     const [t, opts, right, why] = A.quiz[q];
